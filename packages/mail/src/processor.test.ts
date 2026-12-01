@@ -102,7 +102,8 @@ describe("Versandqueue (Worker)", () => {
     }
     const [d] = await s.service.listDeliveries(ctxA, p.campaignId, 0, 10);
     expect(d).toMatchObject({ status: "failed", attempts: 3, lastError: "TRANSIENT" });
-    expect(JSON.stringify(d)).not.toContain("421");
+    // Die UUID kann zufällig "421" enthalten, deshalb ohne id prüfen.
+    expect(JSON.stringify({ ...d, id: undefined })).not.toContain("421");
   });
 
   it("wiederholt permanente Fehler (z.B. Empfänger abgelehnt) nicht", async () => {
