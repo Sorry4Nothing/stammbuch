@@ -17,7 +17,7 @@
     "pino": "^10.4.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1",
     "tsx": "^4.23.15",
